@@ -1,2 +1,2 @@
-# e-commerce-project-
+# first-project-
 My first GitHub project
