@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>QUICKCART</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>QUICKCART</h1>
+        <form class="search-box" onsubmit="searchProducts(event)">
+    <input type="text" id="homeSearch" placeholder="Search for products...">
+    <button type="submit">🔍</button>
+</form>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="cart.html">Cart</a>
+            <a href="orders.html">My Orders</a>
+            <a href="login.html" id="loginLink">Login</a>
+        
+        </nav>
+    </header>
+    <section class="categories">
+    <div class="category">
+        <span>👕</span>
+        <p>Fashion</p>
+    </div>
+
+    <div class="category">
+        <span>📱</span>
+        <p>Electronics</p>
+    </div>
+
+    <div class="category">
+        <span>🏠</span>
+        <p>Home</p>
+    </div>
+
+    <div class="category">
+        <span>🎁</span>
+        <p>Offers</p>
+    </div>
+</section>
+
+    <main>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="offer-badge"> Special Offers</div>
+        <div class="hero-content">
+        <h2>Welcome to Our Store</h2>
+        <p>Best products. Great prices. Delivered to your door</p>
+        <a href="product.html" class="shop-btn">Shop Now</a>
+        </div>
+    </section>
+    <section class="home-categories">
+    <h2>Shop by Category</h2>
+
+    <div class="home-category-list">
+        <a href="product.html?category=smartwatch">⌚ Smart Watches</a>
+        <a href="product.html?category=laptop">💻 Laptops</a>
+        <a href="product.html?category=smartphone">📱 Smartphones</a>
+        <a href="product.html?category=headphone">🎧 Headphones</a>
+    </div>
+    <a href="categories.html" class="view-all-categories">View All Categories →</a>
+</section>
+
+</main>
+<p class="section-subtitle">Handpicked products you'll love ❤️</p>
+<h2 class="section-title">Featured Products</h2>
+
+    <!-- Products Section -->
+    <section class="products">
+    <h2>Our Products</h2>
+
+    <div class="product-container">
+
+        <div class="product-card">
+            <img src="images/product1.jpg" alt="product1">
+            <h3>Smart watch</h3>
+            <p class="price">₹999</p>
+            <button onclick="addToCart('Smart watch', 999)">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="images/product2.jpg" alt="product2">
+            <h3>Laptop</h3>
+            <p class="price">₹1,499</p>
+            <button onclick="addToCart('Laptop', 1499)">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="images/product3.jpg" alt="Product 3">
+            <h3>Smart Phone</h3>
+            <p class="price">₹799</p>
+            <button onclick="addToCart('Smart Phone', 799)">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="images/product4.jpg" alt="product4">
+            <h3>Head Phone</h3>
+            <p class="price">₹1,999</p>
+            <button onclick="addToCart('Head Phone', 1999)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+<div class="view-all">
+    <a href="product.html">View All Products →</a>
+</div>
+<section class="new-arrivals">
+    <h2 class="new-arrivals-title">✨ New Arrivals</h2>
+    <p class="section-subtitle">Fresh picks just for you</p>
+
+    <div class="arrival-box">
+        <div>
+            <span class="arrival-icon">🛍️</span>
+            <h3>Discover Something New</h3>
+            <p>Check out our latest products and find your new favourite.</p>
+        </div>
+
+        <a href="product.html" class="arrival-btn">Explore Now →</a>
+    </div>
+</section>
+<section class="trust-strip">
+    <div class="trust-item">
+
+    <div class="trust-item">
+        <span>🔒</span>
+        <div>
+            <strong>Secure Payment</strong>
+            <small>100% secure checkout</small>
+        </div>
+    </div>
+
+    <div class="trust-item">
+        <span>↩️</span>
+        <div>
+            <strong>Easy Returns</strong>
+            <small>Shop with confidence</small>
+        </div>
+    </div>
+    </div>
+</section>
+<section class="why-us">
+    <h2>Why Shop With Us?</h2>
+
+    <div class="why-us-container">
+        <div class="why-card">
+            <span>🚚</span>
+            <h3>Fast Delivery</h3>
+            <p>Get your products delivered quickly.</p>
+        </div>
+
+        <div class="why-card">
+            <span>🔒</span>
+            <h3>Secure Shopping</h3>
+            <p>Your shopping experience is safe and secure.</p>
+        </div>
+
+        <div class="why-card">
+            <span>💖</span>
+            <h3>Best Quality</h3>
+            <p>Quality products at affordable prices.</p>
+        </div>
+    </div>
+</section>
+<section class="offer-strip">
+    <div>
+        <span>✨</span>
+        <strong>Special Offers</strong>
+        <p>Great products at great prices!</p>
+    </div>
+
+    <a href="product.html">Shop Deals →</a>
+</section>
+
+</main>
+
+    <script src="script.js"></script>
+   <script>
+window.addEventListener("DOMContentLoaded", function () {
+
+    const loginLink = document.getElementById("loginLink");
+
+    if (localStorage.getItem("loggedIn") === "true") {
+
+        loginLink.textContent = "Logout";
+        loginLink.href = "#";
+
+        loginLink.onclick = function () {
+            localStorage.removeItem("loggedIn");
+            window.location.reload();
+        };
+
+    }
+
+});
+</script>
+<footer class="site-footer">
+    <div class="footer-content">
+
+        <div class="footer-section">
+            <h3>Our Store</h3>
+            <p>Your trusted place for quality products at great prices.</p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="cart.html">Cart</a>
+            <a href="orders.html">My Orders</a>
+        </div>
+
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <p>📧 support@example.com</p>
+            <p>📞 +91 98765 43210</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Our Store. All rights reserved.</p>
+    </div>
+</footer>
+<button id="backToTop" class="back-to-top">↑</button>
+</body>
+</html>
